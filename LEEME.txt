@@ -1,3 +1,5 @@
 V18 EXPERIMENTAL. Solo datos ficticios. No sustituir V17. Almacenamiento local separado. Abrir en HTTPS para móvil. Iniciar con misma contraseña maestra en ambos equipos y usuario Supabase. Conflictos bloquean la subida; no hay resolución automática. Sesión en memoria, volver a iniciar tras bloqueo. iCloud solo copias, no sincronización. No probado contra servidor real ni iPhone. No usar con datos reales.
 
 Actualización V18.1: permite eliminar cuentas sin movimientos. Conserva la ubicación y el almacenamiento de V18. Haz una copia cifrada antes de actualizar.
+
+V18.2 experimental: fusion por identificador y copia comun. Conflictos sobre el mismo registro requieren elegir. Exportar copias de conflicto genera un archivo cifrado de recuperacion tecnica, no una copia restaurable directamente.
