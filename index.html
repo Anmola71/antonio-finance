@@ -260,21 +260,24 @@ async function restore(sourceFile){
  const f=sourceFile||document.getElementById('restoreFile').files[0];if(!f)return alert('Selecciona un archivo .afdb');
  if(!masterKey||syncBusy)return alert('Espera a que termine la sincronización.');
  const password=prompt('Contraseña de la copia de seguridad:');if(!password)return;
- let restored;try{restored=await decryptDatabase(JSON.parse(await f.text()),password);}catch(e){return alert('No se pudo abrir la copia. Comprueba el archivo y la contraseña.');}
- if(!masterKey)return;
- if(!confirm('Se sustituirán los datos actuales por los de la copia. Los cambios se enviarán a los demás equipos. ¿Continuar?'))return;
- if(!syncFolder&&Object.keys(db._sync?.versions||{}).length)return alert('Conecta primero la carpeta iCloud.');
- if(syncFolder&&!(await syncNow()))return alert('No se pudo revisar iCloud. No se ha restaurado la copia.');
- if(!masterKey||syncBusy)return;
- document.getElementById('appLayout').inert=true;
- try{await queue;if(saveFailed)throw Error('Hay cambios sin guardar');
+ syncBusy=true;document.getElementById('appLayout').inert=true;
+ try{
+ await queue;if(saveFailed)throw Error('Hay cambios sin guardar');
+ const restored=await decryptDatabase(JSON.parse(await f.text()),password);
+ if(typeof restored.name!=='string')throw Error('Formato de copia incorrecto');
+ if(!confirm('Se sustituirán los datos locales por la copia. La sesión de Supabase se cerrará para impedir el envío automático. Se guardará una copia previa. ¿Continuar?'))return;
  const previous=structuredClone(db), previousBaseline=structuredClone(baseline);
- download('antonio-finance-antes-de-restaurar.afdb',JSON.stringify(dbEnvelope),'application/octet-stream');
+ const raw=JSON.stringify(dbEnvelope);
+ await decryptDatabase(JSON.parse(raw),masterKey);
+ localStorage.setItem(KEY+'_before_restore',raw);
+ download('antonio-finance-antes-de-restaurar.afdb',raw,'application/octet-stream');
+ session=null;
  for(const field of syncFields)db[field]=structuredClone(restored[field]);
- captureChanges();try{await persistEncrypted();}catch(e){db=previous;baseline=previousBaseline;throw e;}
- render();alert('Copia restaurada localmente. Se conserva la contraseña actual.');
- }catch(e){alert('No se pudo completar la restauración: '+e.message);}finally{document.getElementById('appLayout').inert=false;}
- if(syncFolder)await syncNow();
+ baseline=structuredClone(records(db));
+ try{await persistEncrypted();}catch(e){db=previous;baseline=previousBaseline;throw e;}
+ render();syncStatus('Copia restaurada localmente. Sesión Supabase cerrada.');
+ alert('Copia restaurada localmente. Comprueba los datos antes de volver a acceder a Supabase. Al acceder, se aplicarán las reglas de sincronización y podrían enviarse los cambios restaurados.');
+ }catch(e){alert('No se pudo completar la restauración: '+e.message);}finally{syncBusy=false;document.getElementById('appLayout').inert=false;}
 }
 const BACKUPS=KEY+'_backups_v1', IDLE=KEY+'_idle_minutes';
 let lastBackupContent=null;

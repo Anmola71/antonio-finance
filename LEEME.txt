@@ -3,3 +3,5 @@ V18 EXPERIMENTAL. Solo datos ficticios. No sustituir V17. Almacenamiento local s
 Actualización V18.1: permite eliminar cuentas sin movimientos. Conserva la ubicación y el almacenamiento de V18. Haz una copia cifrada antes de actualizar.
 
 V18.3 experimental: fusion por identificador y copia comun. Conflictos sobre el mismo registro requieren elegir. Exportar copias de conflicto genera un archivo cifrado de recuperacion tecnica, no una copia restaurable directamente.
+
+V18.5: Restauración local sin iCloud ni Internet. Cierra la sesión Supabase al restaurar; no volver a acceder hasta verificar los datos. Se guarda una copia previa cifrada local y se solicita su descarga.
