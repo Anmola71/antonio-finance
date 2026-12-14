@@ -23,6 +23,19 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{d
 .notice{background:#fff8e8;border:1px solid #f1dfb6;padding:12px;border-radius:10px;color:#765a20;font-size:13px;margin-bottom:16px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;width:auto;padding:9px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){header{padding:17px}.layout{margin:14px auto;padding:0 12px}.grid2{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:19px}.heading h1{font-size:21px}form{grid-template-columns:1fr}form .full{grid-column:auto}table{font-size:12px}th,td{padding:9px 5px}}
+
+@media(max-width:850px){
+header{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
+header>div:first-child{min-width:0}
+header>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+header button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:14px}
+.layout{grid-template-columns:minmax(0,1fr);padding:0 12px;gap:12px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+nav button{width:100%;white-space:normal;min-height:44px;align-items:center;overflow-wrap:anywhere}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{min-width:0;overflow-x:auto}.grid2{grid-template-columns:minmax(0,1fr)}
+.heading{flex-wrap:wrap}.stat .value{overflow-wrap:anywhere}
+}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
 <header><div style="display:flex;align-items:center;gap:12px"><img src="icon-192.png" width="64" height="64" alt="" style="border-radius:12px"><div><div class="brand" id="brand">Antonio <span>Finance</span></div><div class="sub">Tu economía doméstica, bajo control</div></div></div><div style="display:flex;gap:8px"><button onclick="renameApp()">⚙ Cambiar nombre</button><button onclick="changePassword()">Cambiar contraseña</button><button onclick="adoptPassword()">Adoptar nueva contraseña</button><button onclick="lockApp()">🔒 Bloquear</button></div></header>
@@ -43,7 +56,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{d
 <nav id="nav">
 <button class="active" data-page="inicio">▦ &nbsp; Resumen</button><button data-page="cuentas">▣ &nbsp; Cuentas y efectivo</button><button data-page="movimientos">↕ &nbsp; Movimientos</button><button data-page="futuros">◷ &nbsp; Gastos futuros</button><button data-page="categorias">☷ &nbsp; Categorías</button><button data-page="informes">▥ &nbsp; Informes</button><button data-page="datos">⇅ &nbsp; Importar / exportar</button>
 </nav>
-<main><div class="panel"> <button class="secondary" onclick="syncNow()">Sincronizar ahora</button> <button class="secondary" onclick="loginCloud()">Acceder a Supabase</button> <button class="secondary" onclick="logoutCloud()">Cerrar sesión Supabase</button><button class="secondary" onclick="syncNow(true)">Resolver conflicto</button> <button class="secondary" onclick="exportConflict()">Exportar copias de conflicto</button><div class="muted" id="syncStatus">V19.0 de prueba: inicia sesión en Supabase.</div></div>
+<main><div class="panel"> <button class="secondary" onclick="syncNow()">Sincronizar ahora</button> <button class="secondary" onclick="loginCloud()">Acceder a Supabase</button> <button class="secondary" onclick="logoutCloud()">Cerrar sesión Supabase</button><button class="secondary" onclick="syncNow(true)">Resolver conflicto</button> <button class="secondary" onclick="exportConflict()">Exportar copias de conflicto</button><div class="muted" id="syncStatus">V19.1 de prueba: inicia sesión en Supabase.</div></div>
 <section class="page active" id="inicio">
 <div class="heading"><div><h1>Resumen general</h1><div class="muted" id="today"></div></div><button class="primary" onclick="showPage('movimientos')">＋ Nuevo movimiento</button></div>
 <div class="stats">
