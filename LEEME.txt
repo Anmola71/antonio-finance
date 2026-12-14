@@ -2,4 +2,4 @@ V18 EXPERIMENTAL. Solo datos ficticios. No sustituir V17. Almacenamiento local s
 
 Actualización V18.1: permite eliminar cuentas sin movimientos. Conserva la ubicación y el almacenamiento de V18. Haz una copia cifrada antes de actualizar.
 
-V18.2 experimental: fusion por identificador y copia comun. Conflictos sobre el mismo registro requieren elegir. Exportar copias de conflicto genera un archivo cifrado de recuperacion tecnica, no una copia restaurable directamente.
+V18.3 experimental: fusion por identificador y copia comun. Conflictos sobre el mismo registro requieren elegir. Exportar copias de conflicto genera un archivo cifrado de recuperacion tecnica, no una copia restaurable directamente.
