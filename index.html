@@ -61,7 +61,7 @@ body{padding-bottom:env(safe-area-inset-bottom, 0px)}
 <nav id="nav">
 <button class="active" data-page="inicio">▦ &nbsp; Resumen</button><button data-page="cuentas">▣ &nbsp; Cuentas y efectivo</button><button data-page="movimientos">↕ &nbsp; Movimientos</button><button data-page="futuros">◷ &nbsp; Gastos futuros</button><button data-page="categorias">☷ &nbsp; Categorías</button><button data-page="informes">▥ &nbsp; Informes</button><button data-page="datos">⇅ &nbsp; Importar / exportar</button>
 </nav>
-<main><div class="panel"> <button class="secondary" onclick="syncNow()">Sincronizar ahora</button> <button class="secondary" onclick="loginCloud()">Acceder a Supabase</button> <button class="secondary" onclick="logoutCloud()">Cerrar sesión Supabase</button><button class="secondary" onclick="syncNow(true)">Resolver conflicto</button> <button class="secondary" onclick="exportConflict()">Exportar copias de conflicto</button><div class="muted" id="syncStatus">V19.3 de prueba: inicia sesión en Supabase.</div></div>
+<main><div class="panel"> <button class="secondary" onclick="syncNow()">Sincronizar ahora</button> <button class="secondary" onclick="loginCloud()">Acceder a Supabase</button> <button class="secondary" onclick="logoutCloud()">Cerrar sesión Supabase</button><button class="secondary" onclick="syncNow(true)">Resolver conflicto</button> <button class="secondary" onclick="exportConflict()">Exportar copias de conflicto</button><div class="muted" id="syncStatus">V19.4: importes y transferencias corregidos.</div></div>
 <section class="page active" id="inicio">
 <div class="heading"><div><h1>Resumen general</h1><div class="muted" id="today"></div></div><button class="primary" onclick="showPage('movimientos')">＋ Nuevo movimiento</button></div>
 <div class="stats">
@@ -77,14 +77,14 @@ body{padding-bottom:env(safe-area-inset-bottom, 0px)}
 <div class="stat"><div class="label">Próximos gastos</div><div class="value" id="upcoming">0,00 €</div></div>
 </div>
 <div class="grid2"><div class="panel"><h3>Últimos movimientos</h3><div id="recent"></div></div><div class="panel"><h3>Gastos por categoría · este mes</h3><div id="categoryBars"></div></div></div>
-<div class="notice">Los datos de esta primera versión se guardan en este navegador y dispositivo. Para sincronizarlos entre móvil y ordenador hará falta conectar la aplicación a una base de datos en la nube.</div>
+<div class="notice">Los datos se guardan cifrados en este navegador. Si sincronizas con otros dispositivos, actualiza todos a V19.4 antes de registrar transferencias.</div>
 </section>
 <section class="page" id="cuentas"><div class="heading"><div><h1>Cuentas y efectivo</h1><div class="muted">Administra tus bancos y el dinero en metálico.</div></div><button class="primary" onclick="accountForm()">＋ Añadir cuenta</button></div><div class="panel"><div id="accountsTable"></div></div><div class="panel" id="accountMovesPanel" style="display:none"><div class="heading"><div><h2 id="accountMovesTitle">Movimientos de la cuenta</h2><div class="muted" id="accountMovesSummary"></div></div><button class="primary" id="accountMoveAdd">＋ Nuevo movimiento</button></div><div id="accountMovesTable"></div></div><div class="panel"><h3>Tarjetas</h3><p class="muted">Las tarjetas se pueden registrar como medio de pago al crear un movimiento. En esta versión inicial, el saldo se descuenta de la cuenta asociada para evitar duplicar dinero.</p><div id="cardsInfo"></div></div></section>
 <section class="page" id="movimientos"><div class="heading"><div><h1>Movimientos</h1><div class="muted">Registra ingresos, gastos y transferencias.</div></div><button class="primary" onclick="movementForm()">＋ Nuevo movimiento</button></div><div class="panel"><div id="movementTable"></div></div></section>
 <section class="page" id="futuros"><div class="heading"><div><h1>Gastos futuros</h1><div class="muted">Planifica recibos y pagos periódicos.</div></div><button class="primary" onclick="futureForm()">＋ Añadir gasto previsto</button></div><div class="panel"><div id="futureTable"></div></div></section>
 <section class="page" id="categorias"><div class="heading"><div><h1>Categorías</h1><div class="muted">Personaliza cómo clasificas tus movimientos.</div></div><button class="primary" onclick="categoryForm()">＋ Nueva categoría</button></div><div class="panel"><div id="categoryTable"></div></div></section>
 <section class="page" id="informes"><div class="heading"><div><h1>Informes</h1><div class="muted">Consulta la evolución mensual y anual.</div></div><select id="reportYear" onchange="renderReports()" style="max-width:130px"></select></div><div class="stats"><div class="stat"><div class="label">Ingresos del año</div><div class="value green" id="yearIncome">0,00 €</div></div><div class="stat"><div class="label">Gastos del año</div><div class="value red" id="yearExpense">0,00 €</div></div><div class="stat"><div class="label">Balance anual</div><div class="value" id="yearBalance">0,00 €</div></div><div class="stat"><div class="label">Media de gasto mensual</div><div class="value" id="avgExpense">0,00 €</div></div></div><div class="panel"><h3>Balance por mes</h3><div id="monthlyReport"></div></div></section>
-<section class="page" id="datos"><div class="heading"><div><h1>Importar y exportar</h1><div class="muted">Carga movimientos desde CSV y guarda una copia de tus datos.</div></div></div><div class="grid2"><div class="panel"><h3>Importar movimientos CSV</h3><p class="muted">Columnas esperadas: fecha, tipo (ingreso/gasto), importe, cuenta, categoría, concepto. También puedes descargar una plantilla.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div style="height:12px"></div><button class="primary" onclick="importCSV()">Importar CSV</button><button class="secondary" onclick="templateCSV()">Plantilla CSV</button><p class="muted" id="importStatus"></p></div><div class="panel"><h3>Copias automáticas locales</h3><p id="autoBackupStatus" class="muted"></p><select id="autoBackupSelect"></select><button class="secondary" onclick="exportAutoBackup()">Descargar copia seleccionada</button><h3>Bloqueo automático</h3><label>Minutos de inactividad</label><select id="idleMinutes" onchange="setIdle()"><option>1</option><option>5</option><option>10</option><option>15</option><option>30</option></select><h3>Copia de seguridad manual</h3><p class="muted">Exporta una base de datos local cifrada (.afdb) y transpórtala entre dispositivos. Para abrirla necesitarás la contraseña maestra.</p><button class="primary" onclick="backup()">Descargar base cifrada</button> <input type="checkbox" id="dailyCloudBackup" hidden><select id="cloudRestoreSelect" hidden></select><p class="muted" id="cloudBackupStatus">En iPhone, descarga la base cifrada y guárdala en Archivos / iCloud Drive.</p><div style="height:12px"></div><input type="file" id="restoreFile" accept=".afdb"><div style="height:8px"></div><button class="secondary" onclick="restore()">Restaurar copia cifrada</button></div></div></section>
+<section class="page" id="datos"><div class="heading"><div><h1>Importar y exportar</h1><div class="muted">Carga movimientos desde CSV y guarda una copia de tus datos.</div></div></div><div class="grid2"><div class="panel"><h3>Importar movimientos CSV</h3><p class="muted">Columnas: fecha, tipo (ingreso/gasto), importe con punto decimal, cuenta, categoría, concepto. Para mover o guardar transferencias, usa «Nuevo movimiento» o una copia cifrada.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div style="height:12px"></div><button class="primary" onclick="importCSV()">Importar CSV</button><button class="secondary" onclick="templateCSV()">Plantilla CSV</button><p class="muted" id="importStatus"></p></div><div class="panel"><h3>Copias automáticas locales</h3><p id="autoBackupStatus" class="muted"></p><select id="autoBackupSelect"></select><button class="secondary" onclick="exportAutoBackup()">Descargar copia seleccionada</button><h3>Bloqueo automático</h3><label>Minutos de inactividad</label><select id="idleMinutes" onchange="setIdle()"><option>1</option><option>5</option><option>10</option><option>15</option><option>30</option></select><h3>Copia de seguridad manual</h3><p class="muted">Exporta una base de datos local cifrada (.afdb) y transpórtala entre dispositivos. Para abrirla necesitarás la contraseña maestra.</p><button class="primary" onclick="backup()">Descargar base cifrada</button> <input type="checkbox" id="dailyCloudBackup" hidden><select id="cloudRestoreSelect" hidden></select><p class="muted" id="cloudBackupStatus">En iPhone, descarga la base cifrada y guárdala en Archivos / iCloud Drive.</p><div style="height:12px"></div><input type="file" id="restoreFile" accept=".afdb"><div style="height:8px"></div><button class="secondary" onclick="restore()">Restaurar copia cifrada</button></div></div></section>
 </main></div>
 <script>
 const KEY='antonioFinance_v18_test';
@@ -131,7 +131,48 @@ const formatDate=s=>String(s||'').replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$3/$2/$1'
 function parseDate(s){if(!s)return null;let m=s.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);let iso=m?`${m[3]}-${m[2]}-${m[1]}`:s.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return null;let d=new Date(iso+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===iso?iso:null;}
 function askDate(label){let s=prompt(label+' (DD/MM/AAAA):',formatDate(today));if(s===null)return null;let d=parseDate(s);if(!d)alert('Fecha no válida. Usa DD/MM/AAAA.');return d;}
 const today=new Date().toLocaleDateString('sv-SE'), month=today.slice(0,7);
-function balance(a){return Number(a.opening||0)+db.moves.reduce((s,m)=>s+(m.account===a.id?(m.type==='income'?1:m.type==='expense'?-1:0)*Number(m.amount):0),0)}
+// Accept either decimal separator; reject ambiguous grouping and fractional cents.
+function parseMoney(value){
+ if(typeof value!=='string')return null;
+ const match=/^([+-]?)(\d{1,12})(?:[.,](\d{1,2}))?$/.exec(value.trim());
+ if(!match)return null;
+ const cents=Number(match[2])*100+Number((match[3]||'').padEnd(2,'0'));
+ return (match[1]==='-'?-cents:cents)/100;
+}
+function askMoney(label,initial='',positive=false){
+ const raw=prompt(label,initial);
+ if(raw===null)return null;
+ const amount=parseMoney(raw);
+ if(amount===null||(positive&&amount<=0)){
+  alert(positive?'Introduce un importe mayor que cero, por ejemplo 12,50.':'Introduce un importe válido, por ejemplo 12,50.');
+  return null;
+ }
+ return amount;
+}
+function accountInMove(m,id){return m.account===id||(m.type==='transfer'&&m.toAccount===id)}
+function validTransfer(m,accounts=db.accounts){
+ return m.account!==m.toAccount&&accounts.some(a=>a.id===m.account)&&accounts.some(a=>a.id===m.toAccount)
+}
+function amountInAccount(m,id){
+ if(m.type==='transfer'){
+  if(!validTransfer(m))return 0;
+  if(m.account===id)return -Number(m.amount||0);
+  if(m.toAccount===id)return Number(m.amount||0);
+  return 0;
+ }
+ return m.account===id?(m.type==='income'?1:m.type==='expense'?-1:0)*Number(m.amount||0):0;
+}
+function balance(a){return (Math.round(Number(a.opening||0)*100)+db.moves.reduce((sum,m)=>sum+Math.round(amountInAccount(m,a.id)*100),0))/100}
+function accountName(id){return db.accounts.find(a=>a.id===id)?.name||'Cuenta eliminada'}
+function moveLabel(m,accountId){
+ if(m.type==='transfer'){
+  if(!validTransfer(m))return 'Transferencia incompleta';
+  return accountId?(m.account===accountId?'Transferencia enviada':'Transferencia recibida'):'Transferencia';
+ }
+ return m.type==='income'?'Ingreso':m.type==='expense'?'Gasto':'Otro';
+}
+function moveBadge(m,accountId){return '<span class="pill'+(m.type==='income'?' ok':'')+'">'+moveLabel(m,accountId)+'</span>'}
+function moveAccounts(m){return m.type==='transfer'?esc(accountName(m.account))+' → '+esc(accountName(m.toAccount)):esc(accountName(m.account))}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='informes')renderReports()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function renameApp(){let n=prompt('Nombre de la aplicación:',db.name);if(n&&n.trim()){db.name=n.trim();save()}}
@@ -139,37 +180,145 @@ function render(){document.getElementById('brand').innerHTML=esc(db.name).replac
 let total=db.accounts.reduce((s,a)=>s+balance(a),0),banks=db.accounts.filter(a=>a.type!=='cash').reduce((s,a)=>s+balance(a),0),cash=db.accounts.filter(a=>a.type==='cash').reduce((s,a)=>s+balance(a),0);
 let mm=db.moves.filter(m=>m.date?.startsWith(month)),inc=mm.filter(m=>m.type==='income').reduce((s,m)=>s+ +m.amount,0),out=mm.filter(m=>m.type==='expense').reduce((s,m)=>s+ +m.amount,0);
 Object.entries({total,banks,cash,saving:inc-out,income:inc,expense:out,count:db.moves.length,upcoming:db.futures.filter(f=>f.active!==false).reduce((s,f)=>s+ +f.amount,0)}).forEach(([k,v])=>document.getElementById(k).textContent=k==='count'?v:euro(v));
-document.getElementById('recent').innerHTML=table(db.moves.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6),['Fecha','Concepto','Tipo','Importe'],m=>[formatDate(m.date),esc(m.description),m.type==='income'?'Ingreso':'Gasto',euro(m.amount)]);
+document.getElementById('recent').innerHTML=table(db.moves.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6),['Fecha','Concepto','Tipo','Importe'],m=>[formatDate(m.date),esc(m.description),moveLabel(m),euro(m.amount)]);
 let cats={};mm.filter(m=>m.type==='expense').forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);let max=Math.max(1,...Object.values(cats));document.getElementById('categoryBars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${esc(c)}</span><b>${euro(v)}</b></div><div class="bar"><i style="width:${v/max*100}%"></i></div></div>`).join('')||'<div class="empty">Todavía no hay gastos este mes.</div>';
 document.getElementById('accountsTable').innerHTML=table(db.accounts,['Cuenta','Tipo','Saldo','Estado',''],a=>[esc(a.name),a.type==='cash'?'Efectivo':'Banco',euro(balance(a)),a.active?'Activa':'Inactiva',`<button class="smallbtn" onclick="showAccountMoves('${a.id}')">Ver movimientos</button> <button class="smallbtn" onclick="editAccount('${a.id}')">Editar</button> <button class="smallbtn" style="color:#C00000" onclick="deleteAccount('${a.id}')">Eliminar</button>`]);
 document.getElementById('cardsInfo').innerHTML='<span class="pill">Débito</span> <span class="pill">Crédito</span> <span class="muted"> · Añade el nombre de la tarjeta en el concepto del movimiento. El soporte de tarjetas independientes se ampliará en la siguiente iteración.</span>';
-document.getElementById('movementTable').innerHTML=table(db.moves.slice().sort((a,b)=>b.date.localeCompare(a.date)),['Fecha','Concepto','Categoría','Cuenta','Tipo','Importe',''],m=>[formatDate(m.date),esc(m.description),esc(m.category),esc(db.accounts.find(a=>a.id===m.account)?.name||'Cuenta eliminada'),m.type==='income'?'<span class="pill ok">Ingreso</span>':'<span class="pill">Gasto</span>',euro(m.amount),`<button class="smallbtn" onclick="delMove('${m.id}')">Eliminar</button>`]);
+document.getElementById('movementTable').innerHTML=table(db.moves.slice().sort((a,b)=>b.date.localeCompare(a.date)),['Fecha','Concepto','Categoría','Cuenta','Tipo','Importe',''],m=>[formatDate(m.date),esc(m.description),esc(m.category||''),moveAccounts(m),moveBadge(m),euro(m.amount),`<button class="smallbtn" onclick="delMove('${m.id}')">Eliminar</button>`]);
 document.getElementById('futureTable').innerHTML=table(db.futures,['Concepto','Importe','Periodicidad','Próximo vencimiento',''],f=>[esc(f.name),euro(f.amount),esc(f.period.charAt(0).toUpperCase()+f.period.slice(1)),formatDate(f.date),`<button class="smallbtn" onclick="delFuture('${f.id}')">Eliminar</button>`]);
 document.getElementById('categoryTable').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px">'+db.categories.map(c=>`<span class="pill">${esc(c)} <button class="smallbtn" onclick="delCategory('${esc(c)}')">×</button></span>`).join('')+'</div>';
+const accountPanel=document.getElementById('accountMovesPanel');
+if(accountPanel.style.display!=='none'&&accountPanel.dataset.accountId){
+ if(db.accounts.some(a=>a.id===accountPanel.dataset.accountId))showAccountMoves(accountPanel.dataset.accountId,false);
+ else accountPanel.style.display='none';
+}
 }
 function table(rows,heads,mapper){if(!rows.length)return '<div class="empty">Todavía no hay datos. Añade el primero para empezar.</div>';return `<div style="overflow:auto"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+mapper(r).map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`}
-function accountForm(){let name=prompt('Nombre de la cuenta o banco:');if(!name)return;let type=confirm('¿Es una cuenta de efectivo? Aceptar = Efectivo, Cancelar = Banco')?'cash':'bank';let opening=Number(prompt('Saldo inicial (€):','0')||0);db.accounts.push({id:crypto.randomUUID(),name,type,opening,date:today,active:true});save()}
-function editAccount(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;let n=prompt('Nombre de la cuenta:',a.name);if(n)a.name=n;let s=prompt('Saldo inicial (€):',a.opening);if(s!==null&&!isNaN(+s))a.opening=+s;save()}
+function accountForm(){
+ const name=prompt('Nombre de la cuenta o banco:')?.trim();if(!name)return;
+ const type=confirm('¿Es una cuenta de efectivo? Aceptar = Efectivo, Cancelar = Banco')?'cash':'bank';
+ const opening=askMoney('Saldo inicial (€):','0');if(opening===null)return;
+ db.accounts.push({id:crypto.randomUUID(),name,type,opening,date:today,active:true});save();
+}
+function editAccount(id){
+ const a=db.accounts.find(x=>x.id===id);if(!a)return;
+ const name=prompt('Nombre de la cuenta:',a.name);if(name===null)return;
+ const opening=askMoney('Saldo inicial (€):',String(a.opening??0));if(opening===null)return;
+ if(name.trim())a.name=name.trim();
+ a.opening=opening;save();
+}
 function deleteAccount(id){
  let a=db.accounts.find(x=>x.id===id);if(!a)return;
- if(db.moves.some(m=>m.account===id)){alert('No se puede eliminar esta cuenta porque tiene movimientos. Elimina primero los movimientos si son erróneos.');return;}
+ if(db.moves.some(m=>accountInMove(m,id))){alert('No se puede eliminar esta cuenta porque tiene movimientos. Elimina primero los movimientos si son erróneos.');return;}
  if(!confirm('¿Eliminar la cuenta «'+a.name+'»? Se eliminará también su saldo inicial.'))return;
  db.accounts=db.accounts.filter(x=>x.id!==id);
  document.getElementById('accountMovesPanel').style.display='none';
  document.getElementById('accountMoveAdd').onclick=null;
  save();
 }
-function movementForm(preselectedAccountId=null){if(!db.accounts.length){alert('Primero crea una cuenta.');showPage('cuentas');return}let type=prompt('Tipo de movimiento: escribe Ingreso o Gasto','Gasto');if(!type)return;type=type.toLowerCase().startsWith('i')?'income':'expense';let date=askDate('Fecha');if(!date)return;let amount=Number(prompt('Importe en euros:',''));if(!(amount>0))return alert('Importe no válido');let description=prompt('Concepto:','');if(!description)return;let category=prompt('Categoría:\n'+db.categories.join(', '),db.categories[0])||'Otros';if(!db.categories.includes(category)){if(confirm('La categoría no existe. ¿Quieres crearla?'))db.categories.push(category)}let account=db.accounts.find(a=>a.id===preselectedAccountId)||db.accounts[0];if(!preselectedAccountId&&db.accounts.length>1){let opts=db.accounts.map((a,i)=>`${i+1}. ${a.name}`).join('\n');let ix=Number(prompt('Selecciona cuenta:\n'+opts,'1'))-1;if(db.accounts[ix])account=db.accounts[ix]}db.moves.push({id:crypto.randomUUID(),type,date,amount,description,category,account:account.id});save()}
-function showAccountMoves(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;let moves=db.moves.filter(m=>m.account===id).slice().sort((x,y)=>y.date.localeCompare(x.date));let income=moves.filter(m=>m.type==='income').reduce((n,m)=>n+(+m.amount),0),expense=moves.filter(m=>m.type==='expense').reduce((n,m)=>n+(+m.amount),0);let panel=document.getElementById('accountMovesPanel');panel.style.display='block';document.getElementById('accountMovesTitle').textContent='Movimientos · '+a.name;document.getElementById('accountMovesSummary').textContent=`${moves.length} movimientos · Ingresos: ${euro(income)} · Gastos: ${euro(expense)} · Saldo actual: ${euro(balance(a))}`;document.getElementById('accountMovesTable').innerHTML=table(moves,['Fecha','Concepto','Categoría','Tipo','Importe',''],m=>[formatDate(m.date),esc(m.description),esc(m.category),m.type==='income'?'<span class="pill ok">Ingreso</span>':'<span class="pill">Gasto</span>',euro(m.amount),`<button class="smallbtn" onclick="delMove('${m.id}');showAccountMoves('${id}')">Eliminar</button>`]);document.getElementById('accountMoveAdd').onclick=()=>movementForm(id);panel.scrollIntoView({behavior:'smooth',block:'start'});} 
-function delMove(id){if(confirm('¿Eliminar este movimiento?')){db.moves=db.moves.filter(m=>m.id!==id);save()}}
-function futureForm(){let name=prompt('Concepto del gasto:');if(!name)return;let amount=Number(prompt('Importe (€):',''));if(!(amount>0))return;let period=prompt('Periodicidad: Mensual, Trimestral, Semestral o Anual','Mensual')||'mensual';let date=askDate('Próximo vencimiento');if(!date)return;db.futures.push({id:crypto.randomUUID(),name,amount,period:period.toLowerCase(),date,active:true});save()}
+function pickAccount(accounts,label){
+ if(!accounts.length)return null;
+ if(accounts.length===1)return accounts[0];
+ const options=accounts.map((a,i)=>`${i+1}. ${a.name}`).join('\n');
+ const input=prompt(label+'\n'+options,'1');
+ if(input===null)return null;
+ const index=Number(input.trim())-1;
+ if(!/^\d+$/.test(input.trim())||!Number.isInteger(index)||!accounts[index]){
+  alert('Selecciona una cuenta de la lista.');return null;
+ }
+ return accounts[index];
+}
+function movementForm(preselectedAccountId=null){
+ if(!db.accounts.length){alert('Primero crea una cuenta.');showPage('cuentas');return}
+ const input=prompt('Tipo de movimiento: Ingreso, Gasto o Transferencia','Gasto');
+ if(input===null||!input.trim())return;
+ const types={ingreso:'income',gasto:'expense',transferencia:'transfer'};
+ const type=types[input.trim().toLowerCase()];
+ if(!Object.hasOwn(types,input.trim().toLowerCase()))return alert('Elige Ingreso, Gasto o Transferencia.');
+ if(type==='transfer'&&db.accounts.length<2)return alert('Necesitas dos cuentas para registrar una transferencia.');
+ const date=askDate('Fecha');if(!date)return;
+ const amount=askMoney('Importe en euros:','',true);if(amount===null)return;
+ const rawDescription=prompt('Concepto:',type==='transfer'?'Transferencia':'');if(rawDescription===null)return;
+ const description=rawDescription.trim();if(!description)return;
+ const account=(preselectedAccountId&&db.accounts.find(a=>a.id===preselectedAccountId))||pickAccount(db.accounts,type==='transfer'?'Cuenta de origen:':'Selecciona cuenta:');
+ if(!account)return;
+ const move={id:crypto.randomUUID(),type,date,amount,description,account:account.id};
+ if(type==='transfer'){
+  const destinations=db.accounts.filter(a=>a.id!==account.id);
+  if(!destinations.length)return alert('Necesitas una cuenta de destino distinta.');
+  const options=destinations.map((a,i)=>`${i+1}. ${a.name}`).join('\n');
+  const input=prompt('Cuenta de destino:\n'+options,'1');if(input===null)return;
+  const toAccount=destinations[Number(input.trim())-1];
+  if(!/^\d+$/.test(input.trim())||!toAccount)return alert('Selecciona una cuenta de destino de la lista.');
+  move.toAccount=toAccount.id;
+ }else{
+  const c=prompt('Categoría:\n'+db.categories.join(', '),db.categories[0]||'Otros');
+  if(c===null)return;
+  const category=c.trim()||'Otros';
+  if(!db.categories.includes(category)&&confirm('La categoría no existe. ¿Quieres crearla?'))db.categories.push(category);
+  move.category=category;
+ }
+ db.moves.push(move);save();
+}
+function showAccountMoves(id,scroll=true){
+ const a=db.accounts.find(x=>x.id===id);if(!a)return;
+ const moves=db.moves.filter(m=>accountInMove(m,id)).slice().sort((x,y)=>y.date.localeCompare(x.date));
+ const income=moves.filter(m=>m.type==='income').reduce((n,m)=>n+(+m.amount),0);
+ const expense=moves.filter(m=>m.type==='expense').reduce((n,m)=>n+(+m.amount),0);
+ const panel=document.getElementById('accountMovesPanel');
+ panel.style.display='block';panel.dataset.accountId=id;
+ document.getElementById('accountMovesTitle').textContent='Movimientos · '+a.name;
+ document.getElementById('accountMovesSummary').textContent=`${moves.length} movimientos · Ingresos: ${euro(income)} · Gastos: ${euro(expense)} · Saldo actual: ${euro(balance(a))}`;
+ document.getElementById('accountMovesTable').innerHTML=table(moves,['Fecha','Concepto','Categoría','Tipo','Importe',''],m=>[
+  formatDate(m.date),esc(m.description),esc(m.category||''),moveBadge(m,id),
+  euro(m.type==='transfer'&&validTransfer(m)?amountInAccount(m,id):m.amount),
+  `<button class="smallbtn" onclick="delMove('${m.id}')">Eliminar</button>`
+ ]);
+ document.getElementById('accountMoveAdd').onclick=()=>movementForm(id);
+ if(scroll)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function delMove(id){
+ const move=db.moves.find(m=>m.id===id);if(!move)return;
+ const question=move.type==='transfer'?'¿Eliminar esta transferencia? Se deshará en las dos cuentas.':'¿Eliminar este movimiento?';
+ if(confirm(question)){db.moves=db.moves.filter(m=>m.id!==id);save()}
+}
+function futureForm(){
+ const name=prompt('Concepto del gasto:')?.trim();if(!name)return;
+ const amount=askMoney('Importe (€):','',true);if(amount===null)return;
+ const rawPeriod=prompt('Periodicidad: Mensual, Trimestral, Semestral o Anual','Mensual');if(rawPeriod===null)return;
+ const period=rawPeriod.trim().toLowerCase()||'mensual';
+ const date=askDate('Próximo vencimiento');if(!date)return;
+ db.futures.push({id:crypto.randomUUID(),name,amount,period,date,active:true});save();
+}
 function delFuture(id){if(confirm('¿Eliminar gasto previsto?')){db.futures=db.futures.filter(f=>f.id!==id);save()}}
 function categoryForm(){let c=prompt('Nombre de la nueva categoría:');if(c&&c.trim()&&!db.categories.includes(c.trim())){db.categories.push(c.trim());save()}}
 function delCategory(c){if(confirm('¿Eliminar categoría? Los movimientos ya registrados conservarán su texto.')){db.categories=db.categories.filter(x=>x!==c);save()}}
 function renderReports(){let y=document.getElementById('reportYear');let years=[...new Set([new Date().getFullYear(),...db.moves.map(m=>+m.date.slice(0,4))])].sort((a,b)=>b-a);y.innerHTML=years.map(v=>`<option>${v}</option>`).join('');let yr=+y.value||new Date().getFullYear(),ms=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'));let income=0,expense=0;let html=ms.map((m,i)=>{let rows=db.moves.filter(x=>x.date?.startsWith(`${yr}-${m}`));let a=rows.filter(x=>x.type==='income').reduce((s,x)=>s+ +x.amount,0),b=rows.filter(x=>x.type==='expense').reduce((s,x)=>s+ +x.amount,0);income+=a;expense+=b;return `<tr><td>${new Date(yr,i,1).toLocaleDateString('es-ES',{month:'long'})}</td><td class="green">${euro(a)}</td><td class="red">${euro(b)}</td><td><b>${euro(a-b)}</b></td></tr>`}).join('');document.getElementById('yearIncome').textContent=euro(income);document.getElementById('yearExpense').textContent=euro(expense);document.getElementById('yearBalance').textContent=euro(income-expense);document.getElementById('avgExpense').textContent=euro(expense/12);document.getElementById('monthlyReport').innerHTML=`<table><thead><tr><th>Mes</th><th>Ingresos</th><th>Gastos</th><th>Balance</th></tr></thead><tbody>${html}</tbody></table>`}
 function templateCSV(){download('plantilla_movimientos.csv','fecha,tipo,importe,cuenta,categoria,concepto\n01/12/2026,gasto,25.50,Efectivo en casa,Alimentación,Compra supermercado\n')}
 function download(name,data,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function importCSV(){let f=document.getElementById('csvFile').files[0];if(!f)return alert('Selecciona un archivo CSV');let r=new FileReader();r.onload=()=>{let lines=String(r.result).split(/\r?\n/).filter(Boolean),added=0;lines.slice(1).forEach(line=>{let p=line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));if(p.length<6)return;let [rawDate,type,amount,accountName,category,description]=p;let date=parseDate(rawDate);if(!date)return;let acc=db.accounts.find(a=>a.name.toLowerCase()===accountName.toLowerCase());if(!acc){acc={id:crypto.randomUUID(),name:accountName,type:'bank',opening:0,date,active:true};db.accounts.push(acc)}let t=type.toLowerCase().startsWith('i')?'income':'expense';if(!db.moves.some(m=>m.date===date&&m.amount===+amount&&m.description===description&&m.account===acc.id)){db.moves.push({id:crypto.randomUUID(),date,type:t,amount:+amount,account:acc.id,category:category||'Otros',description});added++}});save();document.getElementById('importStatus').textContent=`Importación terminada: ${added} movimientos añadidos.`};r.readAsText(f)}
+function importCSV(){
+ const file=document.getElementById('csvFile').files[0];if(!file)return alert('Selecciona un archivo CSV');
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const lines=String(reader.result).split(/\r?\n/).filter(line=>line.trim());let added=0,ignored=0;
+  lines.slice(1).forEach(line=>{
+   const fields=line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+   if(fields.length!==6){ignored++;return}
+   const [rawDate,rawType,rawAmount,accountName,category,description]=fields;
+   const date=parseDate(rawDate),amount=parseMoney(rawAmount),kind=rawType.toLowerCase();
+   const type=['ingreso','income'].includes(kind)?'income':['gasto','expense'].includes(kind)?'expense':null;
+   if(!date||!type||!(amount>0)||!accountName){ignored++;return}
+   let acc=db.accounts.find(a=>a.name.toLowerCase()===accountName.toLowerCase());
+   if(!acc){acc={id:crypto.randomUUID(),name:accountName,type:'bank',opening:0,date,active:true};db.accounts.push(acc)}
+   if(db.moves.some(m=>m.type!=='transfer'&&m.date===date&&m.amount===amount&&m.description===description&&m.account===acc.id))return;
+   db.moves.push({id:crypto.randomUUID(),date,type,amount,account:acc.id,category:category||'Otros',description});added++;
+  });
+  if(added)save();
+  document.getElementById('importStatus').textContent=`Importación terminada: ${added} movimientos añadidos.`+(ignored?` ${ignored} filas omitidas (formato no válido o transferencias).`:'');
+ };
+ reader.onerror=()=>alert('No se pudo leer el archivo CSV.');
+ reader.readAsText(file);
+}
 async function initSecurity(){
  const gate=document.getElementById('securityGate'),form=document.getElementById('gateForm'),pwd=document.getElementById('masterPassword'),confirmPwd=document.getElementById('confirmPassword');
  let stored=localStorage.getItem(KEY);
@@ -369,7 +518,7 @@ function mergeCopies(base,local,remote,manual=false){
   const f=k.split(':')[0];if(f==='name')out.name=v;else if(v!==undefined)out[f].push(v);
  }
  if(conflicts.length&&!manual)throw Error('Conflicto en el mismo registro. Pulsa Resolver conflicto.');
- for(const m of out.moves)if(!out.accounts.some(a=>a.id===m.account))throw Error('Conflicto: un movimiento pertenece a una cuenta eliminada. Conserva ambas copias; requiere revisión.');
+ for(const m of out.moves)if(!out.accounts.some(a=>a.id===m.account)||(m.type==='transfer'&&!validTransfer(m,out.accounts)))throw Error('Conflicto: un movimiento o transferencia pertenece a una cuenta eliminada. Conserva ambas copias; requiere revisión.');
  return out;
 }
 async function preserveConflict(local,remote){

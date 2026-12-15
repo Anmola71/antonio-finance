@@ -12,3 +12,6 @@ V19.1 móvil: ajuste visual de cabecera y menú. Compatible con Windows V19.0. N
 
 V19.2: corrección exclusivamente visual. Margen seguro superior e inferior de iPhone. Subir todos los archivos a GitHub; no borrar datos de Safari.
 Conservar copias anteriores. Pendiente prueba en dispositivo real.
+
+V19.4 web: permite usar coma o punto para los céntimos (12,50 o 12.50), sin separador de miles, y registrar transferencias entre cuentas sin contarlas como ingresos ni gastos. La importación CSV sigue siendo para ingresos y gastos con punto decimal. No se modifican automáticamente los movimientos anteriores.
+Antes de publicar, descarga una copia cifrada en cada dispositivo. Sustituye los archivos del mismo repositorio (conserva el dominio y CNAME). No borres datos del navegador. Si sincronizas, actualiza todos los dispositivos, incluida la app de Windows si la usas, antes de registrar transferencias; las versiones anteriores no interpretan las transferencias correctamente. Este paquete actualiza la web, no es un instalador de Windows.
