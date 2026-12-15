@@ -9,3 +9,6 @@ V18.5: Restauración local sin iCloud ni Internet. Cierra la sesión Supabase al
 V19.0 de prueba: actualiza ambos dispositivos antes de cambiar la contraseña. Sincroniza todos y cierra los demás. Cambia en uno; en los demás desbloquea con la anterior, inicia sesión y usa Adoptar nueva contraseña. Conserva ambas contraseñas y copias antiguas. Si hay cambios pendientes, no fuerces la adopción.
 
 V19.1 móvil: ajuste visual de cabecera y menú. Compatible con Windows V19.0. No cambia el cifrado ni las claves de almacenamiento.
+
+V19.2: corrección exclusivamente visual. Margen seguro superior e inferior de iPhone. Subir todos los archivos a GitHub; no borrar datos de Safari.
+Conservar copias anteriores. Pendiente prueba en dispositivo real.
